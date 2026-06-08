@@ -1,0 +1,1185 @@
+﻿{
+    "db_name":  "profiles_c_cd_library",
+    "version":  "2026-03-06",
+    "units":  {
+                  "length":  "mm",
+                  "area":  "mm2",
+                  "mass_per_length":  "kg/m"
+              },
+    
+    "profiles":  [
+                     {
+                         "designation":  "89x51x16x1",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  86.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  211.89,
+                                         "depth_approx_mm":  212,
+                                         "mass_kg_per_m":  1.66
+                                     }
+                     },
+                     {
+                         "designation":  "89x51x16x1,2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  86.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  253.03,
+                                         "depth_approx_mm":  211,
+                                         "mass_kg_per_m":  1.99
+                                     }
+                     },
+                     {
+                         "designation":  "89x51x16x1,5",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  86.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  313.96,
+                                         "depth_approx_mm":  209,
+                                         "mass_kg_per_m":  2.46
+                                     }
+                     },
+                     {
+                         "designation":  "89x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  85.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  413.44,
+                                         "depth_approx_mm":  205,
+                                         "mass_kg_per_m":  3.22
+                                     }
+                     },
+                     {
+                         "designation":  "100x51x16x1",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  97.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  222.89,
+                                         "depth_approx_mm":  223,
+                                         "mass_kg_per_m":  1.75
+                                     }
+                     },
+                     {
+                         "designation":  "100x51x16x1,2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  97.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  266.23,
+                                         "depth_approx_mm":  222,
+                                         "mass_kg_per_m":  2.09
+                                     }
+                     },
+                     {
+                         "designation":  "100x51x16x1,5",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  97.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  330.45,
+                                         "depth_approx_mm":  220,
+                                         "mass_kg_per_m":  2.59
+                                     }
+                     },
+                     {
+                         "designation":  "100x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  96.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  435.44,
+                                         "depth_approx_mm":  216,
+                                         "mass_kg_per_m":  3.39
+                                     }
+                     },
+                     {
+                         "designation":  "120x51x16x1",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  117.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  242.89,
+                                         "depth_approx_mm":  263,
+                                         "mass_kg_per_m":  2.06
+                                     }
+                     },
+                     {
+                         "designation":  "120x51x16x1,2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  117.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  290.23,
+                                         "depth_approx_mm":  262,
+                                         "mass_kg_per_m":  2.47
+                                     }
+                     },
+                     {
+                         "designation":  "120x51x16x1,5",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  117.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  360.45,
+                                         "depth_approx_mm":  260,
+                                         "mass_kg_per_m":  3.06
+                                     }
+                     },
+                     {
+                         "designation":  "120x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  116.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  475.44,
+                                         "depth_approx_mm":  256,
+                                         "mass_kg_per_m":  4.02
+                                     }
+                     },
+                     {
+                         "designation":  "150x51x16x1",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  147.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  272.89,
+                                         "depth_approx_mm":  273,
+                                         "mass_kg_per_m":  2.14
+                                     }
+                     },
+                     {
+                         "designation":  "150x51x16x1,2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  147.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  326.23,
+                                         "depth_approx_mm":  272,
+                                         "mass_kg_per_m":  2.56
+                                     }
+                     },
+                     {
+                         "designation":  "150x51x16x1,5",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  147.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  405.46,
+                                         "depth_approx_mm":  270,
+                                         "mass_kg_per_m":  3.18
+                                     }
+                     },
+                     {
+                         "designation":  "150x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  146.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  535.44,
+                                         "depth_approx_mm":  266,
+                                         "mass_kg_per_m":  4.18
+                                     }
+                     },
+                     {
+                         "designation":  "200x51x16x1",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  197.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  322.89,
+                                         "depth_approx_mm":  323,
+                                         "mass_kg_per_m":  2.54
+                                     }
+                     },
+                     {
+                         "designation":  "200x51x16x1,2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  197.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  386.23,
+                                         "depth_approx_mm":  322,
+                                         "mass_kg_per_m":  3.03
+                                     }
+                     },
+                     {
+                         "designation":  "200x51x16x1,5",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  197.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  480.46,
+                                         "depth_approx_mm":  320,
+                                         "mass_kg_per_m":  3.77
+                                     }
+                     },
+                     {
+                         "designation":  "200x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  196.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  635.44,
+                                         "depth_approx_mm":  316,
+                                         "mass_kg_per_m":  4.96
+                                     }
+                     },
+                     {
+                         "designation":  "250x51x16x1,2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  250,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  247.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  555.46,
+                                         "depth_approx_mm":  370,
+                                         "mass_kg_per_m":  3.49
+                                     }
+                     },
+                     {
+                         "designation":  "250x51x16x1,5",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  250,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  247.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  555.46,
+                                         "depth_approx_mm":  370,
+                                         "mass_kg_per_m":  4.36
+                                     }
+                     },
+                     {
+                         "designation":  "250x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  250,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  246.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  735.44,
+                                         "depth_approx_mm":  366,
+                                         "mass_kg_per_m":  5.75
+                                     }
+                     },
+                     {
+                         "designation":  "300x51x16x1,5",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  300,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  297.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  630.45,
+                                         "depth_approx_mm":  420,
+                                         "mass_kg_per_m":  4.95
+                                     }
+                     },
+                     {
+                         "designation":  "300x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  300,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  296.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  835.44,
+                                         "depth_approx_mm":  416,
+                                         "mass_kg_per_m":  6.53
+                                     }
+                     },
+                     {
+                         "designation":  "350x51x16x2",
+                         "family":  "C",
+                         "geometry_mm":  {
+                                             "h":  350,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  346.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  935.44,
+                                         "depth_approx_mm":  466,
+                                         "mass_kg_per_m":  7.32
+                                     }
+                     },
+                     {
+                         "designation":  "DC-89x51x16x1",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  86.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  211.89,
+                                         "depth_approx_mm":  212,
+                                         "mass_kg_per_m":  3.32
+                                     }
+                     },
+                     {
+                         "designation":  "DC-89x51x16x1,2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  86.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  253.03,
+                                         "depth_approx_mm":  211,
+                                         "mass_kg_per_m":  3.98
+                                     }
+                     },
+                     {
+                         "designation":  "DC-89x51x16x1,5",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  86.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  313.96,
+                                         "depth_approx_mm":  209,
+                                         "mass_kg_per_m":  4.92
+                                     }
+                     },
+                     {
+                         "designation":  "DC-89x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  89,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  85.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  413.44,
+                                         "depth_approx_mm":  205,
+                                         "mass_kg_per_m":  6.44
+                                     }
+                     },
+                     {
+                         "designation":  "DC-100x51x16x1",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  97.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  222.89,
+                                         "depth_approx_mm":  223,
+                                         "mass_kg_per_m":  3.5
+                                     }
+                     },
+                     {
+                         "designation":  "DC-100x51x16x1,2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  97.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  266.23,
+                                         "depth_approx_mm":  222,
+                                         "mass_kg_per_m":  4.18
+                                     }
+                     },
+                     {
+                         "designation":  "DC-100x51x16x1,5",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  97.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  330.45,
+                                         "depth_approx_mm":  220,
+                                         "mass_kg_per_m":  5.18
+                                     }
+                     },
+                     {
+                         "designation":  "DC-100x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  100,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  96.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  435.44,
+                                         "depth_approx_mm":  216,
+                                         "mass_kg_per_m":  6.78
+                                     }
+                     },
+                     {
+                         "designation":  "DC-120x51x16x1",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  117.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  242.89,
+                                         "depth_approx_mm":  263,
+                                         "mass_kg_per_m":  4.12
+                                     }
+                     },
+                     {
+                         "designation":  "DC-120x51x16x1,2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  117.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  290.23,
+                                         "depth_approx_mm":  262,
+                                         "mass_kg_per_m":  4.94
+                                     }
+                     },
+                     {
+                         "designation":  "DC-120x51x16x1,5",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  117.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  360.45,
+                                         "depth_approx_mm":  260,
+                                         "mass_kg_per_m":  6.12
+                                     }
+                     },
+                     {
+                         "designation":  "DC-120x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  120,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  116.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  475.44,
+                                         "depth_approx_mm":  256,
+                                         "mass_kg_per_m":  8.04
+                                     }
+                     },
+                     {
+                         "designation":  "DC-150x51x16x1",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  147.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  272.89,
+                                         "depth_approx_mm":  273,
+                                         "mass_kg_per_m":  4.28
+                                     }
+                     },
+                     {
+                         "designation":  "DC-150x51x16x1,2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  147.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  326.23,
+                                         "depth_approx_mm":  272,
+                                         "mass_kg_per_m":  5.12
+                                     }
+                     },
+                     {
+                         "designation":  "DC-150x51x16x1,5",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  147.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  405.46,
+                                         "depth_approx_mm":  270,
+                                         "mass_kg_per_m":  6.36
+                                     }
+                     },
+                     {
+                         "designation":  "DC-150x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  150,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  146.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  535.44,
+                                         "depth_approx_mm":  266,
+                                         "mass_kg_per_m":  8.36
+                                     }
+                     },
+                     {
+                         "designation":  "DC-200x51x16x1",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.653,
+                                       "web":  197.653,
+                                       "lip":  14.826,
+                                       "rm":  2.3,
+                                       "gr":  0.674
+                                   },
+                         "section":  {
+                                         "area_mm2":  322.89,
+                                         "depth_approx_mm":  323,
+                                         "mass_kg_per_m":  5.08
+                                     }
+                     },
+                     {
+                         "designation":  "DC-200x51x16x1,2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.394,
+                                       "web":  197.394,
+                                       "lip":  14.697,
+                                       "rm":  2.4,
+                                       "gr":  0.703
+                                   },
+                         "section":  {
+                                         "area_mm2":  386.23,
+                                         "depth_approx_mm":  322,
+                                         "mass_kg_per_m":  6.06
+                                     }
+                     },
+                     {
+                         "designation":  "DC-200x51x16x1,5",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  197.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  480.46,
+                                         "depth_approx_mm":  320,
+                                         "mass_kg_per_m":  7.54
+                                     }
+                     },
+                     {
+                         "designation":  "DC-200x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  200,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  196.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  635.44,
+                                         "depth_approx_mm":  316,
+                                         "mass_kg_per_m":  9.92
+                                     }
+                     },
+                     {
+                         "designation":  "DC-250x51x16x1,5",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  250,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  247.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  555.46,
+                                         "depth_approx_mm":  370,
+                                         "mass_kg_per_m":  8.72
+                                     }
+                     },
+                     {
+                         "designation":  "DC-250x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  250,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  246.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  735.44,
+                                         "depth_approx_mm":  366,
+                                         "mass_kg_per_m":  11.5
+                                     }
+                     },
+                     {
+                         "designation":  "DC-300x51x16x1,5",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  300,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  1.5,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  48.006,
+                                       "web":  297.006,
+                                       "lip":  14.503,
+                                       "rm":  2.55,
+                                       "gr":  0.747
+                                   },
+                         "section":  {
+                                         "area_mm2":  630.45,
+                                         "depth_approx_mm":  420,
+                                         "mass_kg_per_m":  9.9
+                                     }
+                     },
+                     {
+                         "designation":  "DC-300x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  300,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  296.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  835.44,
+                                         "depth_approx_mm":  416,
+                                         "mass_kg_per_m":  13.06
+                                     }
+                     },
+                     {
+                         "designation":  "DC-350x51x16x2",
+                         "family":  "CD",
+                         "geometry_mm":  {
+                                             "h":  350,
+                                             "b":  51,
+                                             "c":  16,
+                                             "t":  2,
+                                             "r":  1.8
+                                         },
+                         "bp_mm":  {
+                                       "flange":  47.36,
+                                       "web":  346.36,
+                                       "lip":  14.18,
+                                       "rm":  2.8,
+                                       "gr":  0.82
+                                   },
+                         "section":  {
+                                         "area_mm2":  935.44,
+                                         "depth_approx_mm":  466,
+                                         "mass_kg_per_m":  14.64
+                                     }
+                     }
+                 ]
+}

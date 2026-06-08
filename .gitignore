@@ -1,0 +1,33 @@
+# Builds PyInstaller / exécutables
+dist/
+build_pyi/
+build/
+*.exe
+*.pkg
+*.pyz
+*.spec~
+
+# Caches Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Bibliothèques compilées lourdes
+*.pyd
+*.dll
+*.so
+
+# Builds .NET (scia_bridge)
+[Bb]in/
+[Oo]bj/
+
+# Fichiers temporaires / éditeur
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

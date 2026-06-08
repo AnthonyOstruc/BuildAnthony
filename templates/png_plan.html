@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Plan PNG → SAF</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=png-plan-26" />
+<style>
+  #png-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; background: #1c1f24; }
+  #png-canvas.pan { cursor: grab; }
+  #png-canvas.pan.dragging { cursor: grabbing; }
+  .png-step { margin-bottom: 6px; }
+  .png-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .png-tools button.active, .tool-grid button.active, .canvas-measure-tools button.active {
+    outline:2px solid #6cf;
+    background:#1f4f76;
+    color:#fff;
+  }
+  .tool-group { margin-top:8px; }
+  .tool-group:first-of-type { margin-top:0; }
+  .tool-label { color:#8fa3ba; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+  .tool-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .tool-grid.three { grid-template-columns:1fr 1fr 1fr; }
+  .tool-grid button { min-width:0; }
+  .scale-readout { font-variant-numeric: tabular-nums; }
+  .stud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .hint { line-height: 1.35; }
+  .legend-swatch { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+  #png-hud { position:absolute; left:10px; bottom:10px; background:rgba(0,0,0,.55);
+             color:#cde; padding:4px 8px; border-radius:6px; font-size:12px; pointer-events:none; }
+  .canvas-measure-tools { position:absolute; right:12px; bottom:12px; z-index:3; display:flex; gap:6px;
+                          padding:8px; background:rgba(18,22,28,.82); border:1px solid rgba(255,255,255,.12);
+                          border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.28); backdrop-filter:blur(6px); }
+  .canvas-measure-tools button { white-space:nowrap; }
+  #png-canvas.edit { cursor: default; }
+  .elem-list { display:flex; flex-direction:column; gap:3px; max-height:190px; overflow:auto; }
+  .elem-row { display:flex; align-items:center; gap:6px; padding:3px 4px; border-radius:4px; cursor:pointer; font-size:12px; }
+  .elem-row:hover { background:rgba(255,255,255,.06); }
+  .elem-row.sel { background:rgba(100,200,255,.18); outline:1px solid #6cf; }
+  .elem-swatch { width:10px; height:10px; border-radius:2px; flex:0 0 auto; }
+  .elem-name { flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .elem-row button { background:transparent; border:0; color:#cde; cursor:pointer; padding:0 3px; font-size:13px; }
+  .elem-row button:hover { color:#fff; }
+  /* horizontal storey tabs at the top of the viewer (browser-like) */
+  #viewer { display:flex; flex-direction:column; }
+  .viewer-canvas-wrap { position:relative; flex:1 1 auto; min-height:0; }
+  .level-tabbar { display:flex; align-items:flex-end; gap:3px; padding:6px 8px 0; background:#15171b;
+                  border-bottom:1px solid rgba(255,255,255,.08); overflow-x:auto; white-space:nowrap; }
+  .ltab { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; background:#23272e; color:#cde;
+          border:1px solid rgba(255,255,255,.1); border-bottom:none; border-radius:8px 8px 0 0; cursor:pointer; font-size:13px; }
+  .ltab.active { background:#2e7d46; color:#fff; border-color:#6cf; }
+  .ltab-base { opacity:.6; font-size:11px; }
+  .ltab-close { background:transparent; border:0; color:inherit; cursor:pointer; font-size:14px; line-height:1; padding:0 1px; opacity:.65; }
+  .ltab-close:hover { opacity:1; color:#fff; }
+  .ltab-add { background:#23272e; color:#9fe9b5; border:1px solid rgba(255,255,255,.1); border-radius:8px;
+              cursor:pointer; font-size:16px; line-height:1; padding:5px 11px; }
+  .ltab-add:hover { background:#2a2f37; color:#fff; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header>
+      <h1>Plan PNG → SAF</h1>
+      <a class="nav-link" href="/" rel="noopener">← Retour à l'application</a>
+    </header>
+
+    <section class="card">
+      <div class="png-step"><strong>Niveau actif</strong></div>
+      <label class="truss-row"><span>Base du niveau (mm)</span><input type="number" id="p-base" value="0" step="10" /></label>
+      <label class="truss-row"><span>Hauteur mur (mm)</span><input type="number" id="p-height" value="2700" step="10" min="100" /></label>
+    </section>
+
+    <section class="card">
+      <div class="png-step"><strong>2.</strong> Tracer</div>
+      <div class="tool-group">
+        <div class="tool-label">Calques SCIA</div>
+        <div class="tool-grid">
+          <button id="btn-ext" type="button" class="secondary"><span class="legend-swatch" style="background:#33cc4d"></span>MUR_EXT</button>
+          <button id="btn-int" type="button" class="secondary"><span class="legend-swatch" style="background:#66ccff"></span>MUR_INT</button>
+          <button id="btn-floor" type="button" class="secondary"><span class="legend-swatch" style="background:#ffd11a"></span>PLANCHER</button>
+          <button id="btn-roof" type="button" class="secondary"><span class="legend-swatch" style="background:#b359f2"></span>TOITURE</button>
+        </div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">Profilé (bibliothèque)</div>
+        <select id="png-profile" class="secondary" style="width:100%;"></select>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">Treillis (calque FERME)</div>
+        <div class="tool-grid">
+          <button id="btn-ferme-v" type="button" class="secondary"><span class="legend-swatch" style="background:#cc66ff"></span>↕ Vertical</button>
+          <button id="btn-ferme-h" type="button" class="secondary"><span class="legend-swatch" style="background:#cc66ff"></span>▭ Horizontal</button>
+        </div>
+        <label class="truss-row"><span>Profondeur vert. (mm)</span><input type="number" id="fe-depth" value="500" step="50" min="50" /></label>
+        <label class="truss-row"><span>Z (mm)</span><input type="number" id="fe-z" value="2200" step="50" /></label>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">Outils</div>
+        <div class="tool-grid">
+          <button id="btn-open" type="button" class="secondary"><span class="legend-swatch" style="background:#ff8c1a"></span>Ouverture</button>
+          <button id="btn-edit" type="button" class="secondary">✏️ Éditer</button>
+          <button id="btn-align" type="button" class="secondary">🖼️ Aligner niveau</button>
+          <button id="btn-copy-wall" type="button" class="secondary" title="Copie un mur fantome dans le niveau actif">Reprendre mur</button>
+          <button id="btn-pan" type="button" class="secondary">✋ Déplacer</button>
+          <button id="btn-close-ortho" type="button" class="secondary" title="Ferme le contour sur le point de départ avec un angle droit">Fermeture 90°</button>
+        </div>
+      </div>
+      <div class="opening-params tool-group" style="border-top:1px solid rgba(255,255,255,.08);padding-top:8px;">
+        <div class="tool-label">Ouvertures</div>
+        <div class="tool-grid">
+          <button id="op-preset-door" type="button" class="secondary opening-preset">🚪 Porte</button>
+          <button id="op-preset-window" type="button" class="secondary opening-preset">🪟 Fenêtre</button>
+        </div>
+        <div class="tool-grid" style="margin-top:6px;">
+          <button id="op-mode-manual" type="button" class="secondary">Largeur manuelle</button>
+          <button id="op-mode-points" type="button" class="secondary">Largeur 2 clics</button>
+        </div>
+        <label class="truss-row"><span>Répéter même fenêtre</span><input type="checkbox" id="op-repeat-same" /></label>
+        <label class="truss-row"><span>Ouv. largeur (mm)</span><input type="number" id="op-width" value="900" step="10" min="100" /></label>
+        <label class="truss-row"><span>Bas / allège (mm)</span><input type="number" id="op-sill" value="0" step="10" min="0" /></label>
+        <label class="truss-row"><span>Haut / linteau (mm)</span><input type="number" id="op-head" value="2100" step="10" min="100" /></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="png-step"><strong>Éléments tracés</strong></div>
+      <div id="elem-list" class="elem-list"><div class="muted small">aucun élément</div></div>
+      <div class="png-tools" style="margin-top:6px;">
+        <button id="btn-del-sel" type="button" class="secondary">🗑 Supprimer la sélection</button>
+      </div>
+    </section>
+
+    <footer>
+      <button id="btn-generate" class="primary" disabled>✅ Générer + valider en 3D</button>
+      <div id="png-status" class="muted small"></div>
+      <div id="png-result" class="card hidden" style="margin-top:8px;">
+        <div id="png-result-stats" class="small"></div>
+        <div class="png-tools" style="margin-top:6px;">
+          <button id="btn-open-3d" type="button" class="primary">🧊 Ouvrir dans Anthony Build (3D)</button>
+        </div>
+        <div class="png-tools" style="margin-top:6px;">
+          <button id="btn-push" type="button" class="secondary">→ Pousser vers SCIA</button>
+        </div>
+        <div id="png-push-status" class="muted small"></div>
+      </div>
+    </footer>
+  </aside>
+
+  <main id="viewer">
+    <div id="level-tabbar" class="level-tabbar"></div>
+    <div class="viewer-canvas-wrap">
+      <canvas id="png-canvas"></canvas>
+      <div id="png-hud"></div>
+      <div class="canvas-measure-tools" aria-label="Outils de mesure">
+        <button id="btn-scale" type="button" class="secondary">📏 Caler l'échelle</button>
+        <button id="btn-cote" type="button" class="secondary">📐 Cote</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="{{ url_for('static', filename='js/png_plan.js') }}?v=png-plan-28"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Anthony Intra</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=layers-profiles-notes36" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "{{ url_for('static', filename='lib/three.module.min.js') }}",
+    "three/addons/": "{{ url_for('static', filename='lib/addons/') }}"
+  }
+}
+</script>
+<script type="module" src="{{ url_for('static', filename='js/layers_profiles.js') }}?v=layers-profiles-notes36"></script>
+<style>
+  body.table-page { height: 100vh; overflow: hidden; }
+  .lp-app { display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }
+  .lp-body { display: flex; flex: 1; min-height: 0; gap: 10px; padding: 0 12px 12px; }
+  .lp-left { flex: 0 0 33%; display: flex; flex-direction: column; min-width: 0; }
+  .lp-right { flex: 1 1 67%; min-width: 0; position: relative; background: #11141a;
+              border-radius: 10px; overflow: hidden; }
+  #lp-canvas { width: 100%; height: 100%; display: block; }
+  #lp-legend { position: absolute; top: 10px; left: 10px; background: rgba(28,33,42,.85);
+               padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.6; }
+  #lp-legend button { display: block; width: 100%; text-align: left; color: #cfd6e0;
+                      background: transparent; border: none; padding: 2px 4px;
+                      border-radius: 4px; cursor: pointer; font: inherit; }
+  #lp-legend button:hover { background: rgba(255,255,255,.08); }
+  #lp-legend button.off { opacity: .38; text-decoration: line-through; }
+  #lp-legend .lp-leg-row { display: flex; align-items: center; gap: 1px; }
+  #lp-legend .lp-leg-exp { width: 16px; min-width: 16px; padding: 2px 0; text-align: center;
+                           color: #9aa3b0; font-size: 10px; transition: transform .12s; }
+  #lp-legend .lp-leg-exp.open { transform: rotate(90deg); color: #cfd6e0; }
+  #lp-legend .lp-leg-exp-spacer { display: inline-block; width: 16px; min-width: 16px; }
+  #lp-legend .lp-leg-toggle { flex: 1; width: auto; }
+  #lp-legend .lp-leg-sections { margin: 0 0 3px 22px; display: flex; flex-direction: column; }
+  #lp-legend .lp-leg-sections[hidden] { display: none; }   /* collapsed by default; the ▸ arrow expands it */
+  #lp-legend .lp-leg-sec { font-size: 11px; color: #b6bfca; padding: 1px 4px; }
+  #lp-legend .lp-leg-sec .sw { width: 9px; height: 9px; }
+  #lp-legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px;
+                   margin-right: 6px; vertical-align: middle; }
+  #lp-hint { position: absolute; bottom: 8px; left: 10px; font-size: 11px; color: #79828f; }
+  .profile-table-wrap { overflow: auto; flex: 1; min-height: 0; }
+  .lp-save-table { margin-top: 8px; padding: 9px 12px; border: none; border-radius: 6px;
+                   background: #2f6db0; color: #fff; font-weight: 600; cursor: pointer; }
+  .lp-save-table:hover { background: #357ac6; }
+  .lp-save-table:disabled { opacity: .5; cursor: default; }
+  .profile-table td.editable { cursor: text; }
+  .profile-table td.editable:hover { outline: 1px solid #3a4250; }
+  .profile-table td.osb-cell { cursor: pointer; user-select: none; text-align: center; }
+  .profile-table td.del-cell { text-align: center; }
+  .row-del { cursor: pointer; color: #c2606a; border: none; background: none;
+             font-size: 14px; line-height: 1; }
+  .row-del:hover { color: #e0707a; }
+  .lp-tip { color: #79828f; }
+  .hidden { display: none !important; }
+  .lp-left-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .lp-left-tab { border: 1px solid #3a4250; background: #20252d; color: #cfd6e0;
+                 border-radius: 6px; padding: 7px 10px; cursor: pointer; font-weight: 600; }
+  .lp-left-tab.active { background: #2f6db0; border-color: #4aa3ff; color: #fff; }
+  /* source tabs | Charger | Ouvrir projet | Save | info | status */
+  .table-toolbar { grid-template-columns: auto 220px auto 220px minmax(0, 1fr) auto; }
+  #profile-save-project-btn { width: 100%; }
+  .lp-source-tabs { display: flex; gap: 6px; margin-right: 4px; }
+  .lp-source-tab { border: 1px solid #3a4250; background: #20252d; color: #cfd6e0;
+                   border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+  .lp-source-tab:hover { background: #272d36; }
+  .lp-source-tab.active { background: #2f6db0; border-color: #4aa3ff; color: #fff; }
+  .lp-source-tab.loaded::after { content: " ●"; color: #5fb872; font-size: 11px; }
+  .lp-left-panel { display: flex; flex: 1; min-height: 0; flex-direction: column; }
+  #lp-note-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+  #lp-note-tools button { font-size: 12px; padding: 6px 10px; border-radius: 6px;
+                          border: 1px solid #3a4250; background: #2c323b; color: #cfd6e0;
+                          cursor: pointer; }
+  #lp-note-tools button:hover { background: #353c47; }
+  #lp-note-tools button.active { background: #2f6db0; border-color: #2f6db0; color: #fff; }
+  #lp-note-tools button:disabled { opacity: .45; cursor: default; }
+  #lp-notes-panel { flex: 1; min-height: 0; overflow: auto; background: #20252d;
+                    border: 1px solid #333a45; border-radius: 8px; padding: 10px; font-size: 12px; }
+  #lp-history-panel { flex: 1; min-height: 0; overflow: auto; background: #20252d;
+                      border: 1px solid #333a45; border-radius: 8px; padding: 10px; font-size: 12px; }
+  #lp-history-list { display: flex; flex-direction: column; gap: 8px; }
+  .lp-hist-item { border: 1px solid #333a45; background: #252b34; border-radius: 7px; padding: 8px 9px; }
+  .lp-hist-item .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .lp-hist-item .when { color: #f0b46a; font-weight: 600; }
+  .lp-hist-item .cnt { color: #8a93a0; font-size: 11px; white-space: nowrap; }
+  .lp-hist-item .model { color: #d8dde6; margin: 3px 0; word-break: break-word; }
+  .lp-hist-item .acts { display: flex; gap: 8px; margin-top: 4px; }
+  .lp-hist-item .acts button { font-size: 12px; padding: 4px 10px; border-radius: 5px; border: none;
+                               cursor: pointer; background: #2f6db0; color: #fff; }
+  .lp-hist-item .acts button.sec { background: #3a4250; }
+  .lp-hist-item .acts button:hover { filter: brightness(1.12); }
+  .lp-hist-empty { color: #8a93a0; padding: 14px 8px; border: 1px dashed #3a4250;
+                   border-radius: 6px; text-align: center; }
+  .lp-notes-head { display: flex; justify-content: space-between; align-items: center;
+                   font-weight: 700; margin-bottom: 8px; color: #cfd6e0; }
+  #lp-notes-list { display: flex; flex-direction: column; gap: 8px; }
+  .lp-note-empty { color: #8a93a0; padding: 14px 8px; border: 1px dashed #3a4250;
+                   border-radius: 6px; text-align: center; }
+  .lp-note-item { border: 1px solid #333a45; background: #252b34; border-radius: 7px; padding: 8px; }
+  .lp-note-item.active { background: rgba(63, 132, 204, .22); border-radius: 6px;
+                         box-shadow: inset 0 0 0 1px #4aa3ff; }
+  .lp-note-item .num { color: #f0b46a; font-weight: 600; margin-right: 4px; }
+  .lp-note-item .txt { display: block; color: #d8dde6; outline: none; margin: 2px 0; }
+  .lp-note-item .txt:focus { background: #20252d; }
+  .lp-note-item .acts { display: flex; gap: 10px; }
+  .lp-note-item .acts button { background: none; border: none; cursor: pointer; font-size: 12px;
+                               color: #8a93a0; padding: 0; }
+  .lp-note-item .acts button:hover { color: #cfd6e0; }
+  #lp-note-form { position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+                  background: #2c323b; border: 1px solid #3a4250; border-radius: 8px;
+                  padding: 10px; width: 280px; z-index: 5; }
+  #lp-note-form textarea { width: 100%; box-sizing: border-box; background: #20252d;
+                           color: #fff; border: 1px solid #3a4250; border-radius: 5px;
+                           resize: vertical; font-family: inherit; }
+  .lp-note-repeat { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px;
+                    color: #d8dde6; font-size: 12px; line-height: 1.25; }
+  .lp-note-repeat input { margin-top: 2px; }
+  .lp-note-form-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .lp-note-form-btns button { font-size: 12px; padding: 5px 12px; border-radius: 5px;
+                              border: none; cursor: pointer; background: #2f6db0; color: #fff; }
+  .lp-note-form-btns button.secondary { background: #3a4250; }
+  #lp-tooltip { position: absolute; background: rgba(20,24,30,.95); color: #eef2f7;
+                border: 1px solid #444c58; border-radius: 5px; padding: 5px 8px; font-size: 12px;
+                max-width: 240px; pointer-events: none; z-index: 6; }
+  .lp-balloon { position: absolute; transform: translate(-50%, -50%); background: #ff5a4d;
+                color: #fff; font-size: 12px; font-weight: 700; min-width: 22px; height: 22px;
+                line-height: 22px; text-align: center; border-radius: 11px; padding: 0 6px;
+                box-shadow: 0 1px 4px rgba(0,0,0,.5); cursor: pointer; }
+  .lp-note-item .el { color: #8a93a0; font-size: 11px; margin-left: 6px; }
+  .lp-balloon.done { background: #3fae57; }
+  .lp-balloon.active { outline: 2px solid #ffffff; box-shadow: 0 0 0 4px rgba(74,163,255,.45), 0 1px 4px rgba(0,0,0,.5); }
+  .lp-note-item.done .num { color: #46c265; }
+  .lp-note-item.done .txt { color: #7f8a93; text-decoration: line-through; }
+  .lp-note-item .acts button.note-done { color: #5fb872; font-weight: 600; }
+  #lp-note-img { width: 100%; box-sizing: border-box; margin-top: 8px; background: #20252d;
+                 color: #fff; border: 1px solid #3a4250; border-radius: 5px; padding: 5px 7px;
+                 font-family: inherit; font-size: 12px; }
+  /* Custom searchable image dropdown (dark, with thumbnails) */
+  .lp-imgdd { position: relative; }
+  .lp-imgdd > input { padding-right: 24px !important; }
+  .lp-imgdd::after { content: '▾'; position: absolute; right: 9px; top: 50%;
+                     transform: translateY(-45%); color: #9aa3b0; font-size: 11px;
+                     pointer-events: none; }
+  .lp-imgdd-panel { position: absolute; left: 0; right: 0; top: calc(100% + 3px);
+                    max-height: 240px; overflow-y: auto; background: #20252d;
+                    border: 1px solid #3a4250; border-radius: 7px; z-index: 40;
+                    box-shadow: 0 10px 28px rgba(0,0,0,.5); padding: 4px; }
+  .lp-imgdd-opt { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+                  background: transparent; border: none; color: #d8dde6; cursor: pointer;
+                  padding: 5px 6px; border-radius: 5px; font: inherit; font-size: 12px; }
+  .lp-imgdd-opt:hover, .lp-imgdd-opt.kbd { background: rgba(74,163,255,.20); }
+  .lp-imgdd-opt img { width: 38px; height: 28px; object-fit: cover; border-radius: 3px;
+                      border: 1px solid #333a45; background: #11141a; flex: 0 0 auto; }
+  .lp-imgdd-opt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lp-imgdd-empty { color: #8a93a0; padding: 9px; text-align: center; font-size: 12px; }
+  .lp-note-item .note-img { display: block; margin: 4px 0; max-width: 100%; max-height: 90px;
+                            border-radius: 4px; border: 1px solid #3a4250; cursor: zoom-in; }
+  .lp-note-item .img-pick { width: 100%; box-sizing: border-box; margin-top: 3px; background: #20252d;
+                            color: #cfd6e0; border: 1px solid #333a45; border-radius: 4px;
+                            padding: 3px 6px; font-size: 11px; }
+  #lp-img-viewer { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 20;
+                   display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+  #lp-img-viewer img { max-width: 92%; max-height: 92%; border-radius: 6px; }
+</style>
+</head>
+<body class="table-page">
+  <main class="lp-app">
+    <header class="table-header" style="padding:12px 12px 8px;">
+      <div>
+        <h1>Anthony Intra</h1>
+      </div>
+      <a class="nav-link" href="/" target="_blank" rel="noopener">Ouvrir Anthony Build</a>
+    </header>
+
+    <section class="card table-toolbar" style="margin:0 12px 10px;">
+      <div class="lp-source-tabs" id="lp-source-tabs">
+        <button class="lp-source-tab active" type="button" data-source="scia">IFC SCIA</button>
+        <button class="lp-source-tab" type="button" data-source="vertex">IFC VERTEX</button>
+      </div>
+      <label class="file-button">
+        <input type="file" id="profile-file-input" accept=".ifc,.json,.saf.xlsx,.xlsx,.xml" />
+        <span id="profile-file-btn-label">Charger IFC SCIA...</span>
+      </label>
+      <button id="profile-open-project-btn" type="button" class="secondary">Ouvrir projet</button>
+      <button id="profile-save-project-btn" type="button" class="secondary" disabled>Save</button>
+      <div id="profile-file-info" class="muted small">aucun fichier charge</div>
+      <div id="profile-status" class="muted small"></div>
+    </section>
+
+    <div class="lp-body">
+      <div class="lp-left card" style="padding:10px;">
+        <div class="lp-left-tabs">
+          <button class="lp-left-tab active" type="button" data-tab="table">Tableau</button>
+          <button class="lp-left-tab" type="button" data-tab="notes">Notes <span id="lp-notes-count">(0)</span></button>
+          <button class="lp-left-tab" type="button" data-tab="history">Historique <span id="lp-history-count">(0)</span></button>
+        </div>
+
+        <div id="lp-left-tab-table" class="lp-left-panel">
+          <div class="table-summary">
+            <span id="profile-project">Aucun modele</span>
+            <span id="profile-totals" class="muted small"></span>
+          </div>
+          <p class="small lp-tip">Double-clic : modifier Entraxe / Ep. OSB / Panneau · clic sur OSB : oui/non · ✕ : supprimer la ligne</p>
+          <div class="profile-table-wrap">
+            <table class="profile-table">
+              <thead>
+                <tr>
+                  <th>Calque</th>
+                  <th>Profile</th>
+                  <th>Entraxe</th>
+                  <th>OSB</th>
+                  <th>Ep. OSB</th>
+                  <th>Panneau OSB</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="profile-table-body">
+                <tr>
+                  <td colspan="7" class="empty-cell">Charge un fichier pour afficher le tableau.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button id="lp-save-table-btn" type="button" class="lp-save-table">💾 Sauvegarder le tableau (1ʳᵉ slide du PowerPoint)</button>
+        </div>
+
+        <div id="lp-left-tab-notes" class="lp-left-panel hidden">
+          <div id="lp-notes-panel">
+            <div class="lp-notes-head">Toutes les notes</div>
+            <div id="lp-notes-list"></div>
+          </div>
+        </div>
+
+        <div id="lp-left-tab-history" class="lp-left-panel hidden">
+          <div id="lp-history-panel">
+            <div class="lp-notes-head">Versions archivées <span id="lp-history-src" class="lp-tip"></span></div>
+            <p class="small lp-tip">Propre au projet enregistré. Une version s'ajoute quand tu charges un nouvel IFC ou cliques Export.</p>
+            <div id="lp-history-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-right">
+        <canvas id="lp-canvas"></canvas>
+        <div id="lp-legend"></div>
+        <div id="lp-note-tools">
+          <button id="lp-note-toggle" type="button">📝 Ajouter une note</button>
+          <button id="lp-note-pptx" type="button" disabled>📊 Export PowerPoint</button>
+          <button id="lp-note-save" type="button" disabled>💾 Sauver IFC + notes</button>
+        </div>
+        <div id="lp-note-form" class="hidden">
+          <textarea id="lp-note-text" rows="3" placeholder="Commentaire..."></textarea>
+          <input id="lp-note-img" autocomplete="off"
+                 placeholder="Image : tapez un nom pour rechercher…" />
+          <label class="lp-note-repeat">
+            <input id="lp-note-repeat" type="checkbox" />
+            <span>Appliquer cette meme remarque sur plusieurs profiles</span>
+          </label>
+          <div class="lp-note-form-btns">
+            <button id="lp-note-ok" type="button">Valider</button>
+            <button id="lp-note-cancel" type="button" class="secondary">Annuler</button>
+          </div>
+        </div>
+        <div id="lp-tooltip" class="hidden"></div>
+        <div id="lp-hint">Clic gauche : tourner | molette : zoom | clic droit : deplacer | note : clic sur une barre</div>
+      </div>
+    </div>
+  </main>
+  <div id="lp-img-viewer" class="hidden"><img alt="" /></div>
+</body>
+</html>

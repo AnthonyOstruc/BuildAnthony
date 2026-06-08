@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Anthony Build</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=panel-wind-toggle" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "{{ url_for('static', filename='lib/three.module.min.js') }}",
+    "three/addons/": "{{ url_for('static', filename='lib/addons/') }}"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header>
+      <h1>Anthony Build</h1>
+      <p class="muted">IFC / XML SCIA &rarr; SAF</p>
+      <a class="nav-link" href="/calques-profils" target="_blank" rel="noopener">Table calques / profiles</a>
+      <a class="nav-link" href="/png" rel="noopener">Plan PNG → SAF</a>
+    </header>
+
+    <section class="card">
+      <label class="file-button">
+        <input type="file" id="file-input" accept=".ifc,.saf.xlsx,.xlsx,.xml" />
+        <span>📁 Charger XML SCIA, IFC ou SAF…</span>
+      </label>
+      <div id="file-info" class="muted small">aucun fichier chargé</div>
+    </section>
+
+    <section id="inspection-card" class="card hidden">
+      <h2>Inspection panneaux</h2>
+      <div id="panel-summary" class="panel-summary"></div>
+      <div class="view-controls view-controls-row">
+        <label class="toggle">
+          <input type="checkbox" id="toggle-ifc" checked /> DAP
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-profiles" /> Profil&eacute;s C
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-ticks" checked /> Sens C
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-releases" checked /> Rotules <span id="release-count-label">(0)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-supports" checked /> Appuis <span id="support-count-label">(0)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-load-panels" checked /> Panneaux charges <span id="load-panel-count-label">(0)</span>
+        </label>
+        <input type="checkbox" id="toggle-beams" checked style="display:none" />
+        <input type="checkbox" id="toggle-panels" checked style="display:none" />
+      </div>
+      <div id="panel-selected" class="panel-selected muted">Aucune sélection</div>
+      <div class="tool-row">
+        <button id="selection-mode-panel-btn" type="button" class="secondary active">Sélection panneau</button>
+        <button id="selection-mode-beam-btn" type="button" class="secondary">Sélection barre</button>
+      </div>
+      <div class="tool-row">
+        <button id="interface-mode-btn" type="button" class="secondary">Interface</button>
+        <button id="clear-selection-btn" type="button" class="secondary">Effacer</button>
+      </div>
+      <div class="tool-row one">
+        <button id="beam-double-toggle-btn" type="button" class="secondary" disabled>Doubler barre</button>
+      </div>
+      <div class="tool-row one">
+        <button id="panel-cut-btn" type="button" class="secondary" disabled>Couper panneau</button>
+      </div>
+      <div class="tool-row">
+        <button id="truss-from-bars-btn" type="button" class="secondary" title="Sélectionne (mode barre) un contour fermé de barres, puis crée le treillis">⧗ Treillis sur sélection</button>
+        <input type="number" id="truss-from-bars-pairs" value="4" min="1" max="40" step="1" title="Nombre de paires de diagonales" style="width:64px;" />
+      </div>
+      <div id="beam-doubling-status" class="interface-result muted"></div>
+      <div id="interface-result" class="interface-result muted"></div>
+      <div id="validated-interfaces" class="validated-interfaces"></div>
+      <div id="sections-card" class="hidden" style="margin-top:8px;">
+        <details class="truss-advanced">
+          <summary>Sections détectées</summary>
+          <div id="sections" class="sections-list"></div>
+        </details>
+      </div>
+      <details class="truss-advanced">
+        <summary>Liste des panneaux (P1, P2, …)</summary>
+        <div id="panel-list" class="panel-list"></div>
+      </details>
+    </section>
+
+    <section id="truss-card" class="card">
+      <h2>Générateur Treillis</h2>
+      <details id="truss-advanced" class="truss-advanced">
+        <summary>Parametres</summary>
+        <div class="truss-form">
+        <label class="truss-row">
+          <span>Type</span>
+          <select id="truss-type">
+            <option value="warren" selected>Warren (zig-zag)</option>
+          </select>
+        </label>
+        <label class="truss-row">
+          <span>Orientation</span>
+          <select id="truss-orientation">
+            <option value="horizontal" selected>Horizontale (poutre)</option>
+            <option value="vertical">Verticale (mur)</option>
+            <option value="inclined">Inclinée</option>
+          </select>
+        </label>
+        <label class="truss-row" id="truss-incline-row" style="display:none;">
+          <span>Inclinaison (°)</span>
+          <input type="number" id="truss-incline" value="30" step="1" min="0" max="80" />
+        </label>
+        <label class="truss-row">
+          <span>Longueur (m)</span>
+          <input type="number" id="truss-length" value="8" step="0.1" min="0.5" />
+        </label>
+        <label class="truss-row">
+          <span>Hauteur (m)</span>
+          <input type="number" id="truss-height" value="1.5" step="0.1" min="0.1" />
+        </label>
+        <label class="truss-row">
+          <span>Paires diagonales</span>
+          <input type="number" id="truss-bays" value="4" step="1" min="1" max="40" />
+        </label>
+        <label class="truss-row">
+          <span>Excentricité sommet (m)</span>
+          <input type="number" id="truss-eccentricity" value="0.062" step="0.001" min="0" />
+        </label>
+        <label class="truss-row">
+          <span>Rotation X (&deg;)</span>
+          <input type="number" id="truss-rot-x" value="0" step="1" />
+        </label>
+        <label class="truss-row">
+          <span>Rotation Y (&deg;)</span>
+          <input type="number" id="truss-rot-y" value="0" step="1" />
+        </label>
+        <label class="truss-row">
+          <span>Rotation Z (&deg;)</span>
+          <input type="number" id="truss-rot-z" value="0" step="1" />
+        </label>
+        </div>
+      </details>
+      <div class="truss-form truss-main-form">
+        <label class="truss-row">
+          <span>Profilé</span>
+          <select id="truss-profile-select"></select>
+        </label>
+      </div>
+      <div class="tool-row">
+        <button id="truss-add-btn" type="button" class="secondary">+ Ajouter à la liste</button>
+        <button id="truss-clear-btn" type="button" class="secondary">Vider</button>
+      </div>
+      <div id="truss-list" class="truss-list"></div>
+      <div id="truss-status" class="muted small"></div>
+    </section>
+
+    <section id="panel-generator-card" class="card hidden">
+      <h2>Générateur Panneaux</h2>
+      <div class="panel-generator-form">
+        <label class="truss-row">
+          <span>Entraxe (mm)</span>
+          <input type="number" id="panel-framing-spacing" value="600" step="50" min="50" max="3000" />
+        </label>
+        <label class="truss-row">
+          <span>Sens pannes</span>
+          <button id="panel-framing-direction" type="button" class="direction-toggle" value="long" data-direction="long">Longueur panneau</button>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="panel-framing-midrail" checked /> Barre milieu
+        </label>
+      </div>
+      <div class="panel-layer-settings" id="panel-layer-settings">
+        <div class="panel-layer-header">
+          <span>Calque</span>
+          <span>Entraxe</span>
+          <span>Sens</span>
+          <span>Milieu</span>
+        </div>
+        <div class="panel-layer-row" data-layer="MUR_EXT">
+          <label><input type="checkbox" class="panel-layer-enabled" checked /> MUR_EXT</label>
+          <input type="number" class="panel-layer-spacing" value="600" step="50" min="50" max="3000" />
+          <button type="button" class="panel-layer-direction direction-toggle" value="auto" data-direction="auto" disabled>Rail bas</button>
+          <input type="checkbox" class="panel-layer-midrail" checked />
+        </div>
+        <div class="panel-layer-row" data-layer="MUR_INT">
+          <label><input type="checkbox" class="panel-layer-enabled" checked /> MUR_INT</label>
+          <input type="number" class="panel-layer-spacing" value="600" step="50" min="50" max="3000" />
+          <button type="button" class="panel-layer-direction direction-toggle" value="auto" data-direction="auto" disabled>Rail bas</button>
+          <input type="checkbox" class="panel-layer-midrail" checked />
+        </div>
+        <div class="panel-layer-row" data-layer="TOITURE">
+          <label><input type="checkbox" class="panel-layer-enabled" checked /> TOITURE</label>
+          <input type="number" class="panel-layer-spacing" value="600" step="50" min="50" max="3000" />
+          <button type="button" class="panel-layer-direction direction-toggle" value="long" data-direction="long">Longueur</button>
+          <input type="checkbox" class="panel-layer-midrail" checked />
+        </div>
+        <div class="panel-layer-row" data-layer="PLANCHER">
+          <label><input type="checkbox" class="panel-layer-enabled" checked /> PLANCHER</label>
+          <input type="number" class="panel-layer-spacing" value="600" step="50" min="50" max="3000" />
+          <button type="button" class="panel-layer-direction direction-toggle" value="long" data-direction="long">Longueur</button>
+          <input type="checkbox" class="panel-layer-midrail" checked />
+        </div>
+      </div>
+      <div class="tool-row panel-generator-actions">
+        <button id="panel-framing-apply-btn" type="button" class="secondary">Appliquer au panneau</button>
+        <button id="panel-framing-apply-layers-btn" type="button" class="secondary">Generer calques</button>
+        <button id="panel-framing-rotate-selected-btn" type="button" class="secondary" disabled>Tourner panneau 90</button>
+        <button id="panel-framing-flip-c-btn" type="button" class="secondary" disabled>Inverser sens C</button>
+        <button id="panel-framing-clear-btn" type="button" class="secondary">Vider</button>
+      </div>
+      <div class="tool-row one">
+        <button id="mur-ext-foot-release-btn" type="button" class="secondary">Appuis bas + rotules haut</button>
+      </div>
+      <div class="tool-row one">
+        <button id="load-distribution-panel-btn" type="button" class="secondary">Panneaux charges</button>
+      </div>
+      <div class="tool-row one">
+        <button id="load-panel-direction-btn" type="button" class="secondary">Direction porteuse : X</button>
+      </div>
+      <div class="tool-row one">
+        <button id="load-panel-wind-toggle-btn" type="button" class="secondary" disabled>Retirer vent panneau</button>
+      </div>
+      <div id="panel-framing-status" class="muted small"></div>
+    </section>
+
+    <footer>
+      <button id="export-btn" class="primary" disabled>&#x2705; Valider et exporter SAF</button>
+      <div id="status" class="muted small"></div>
+    </footer>
+  </aside>
+
+  <main id="viewer">
+    <div id="overlay-empty" class="overlay">
+      <div>
+        <h2>Glissez un IFC, SAF ou XML SCIA ici</h2>
+        <p class="muted">ou utilisez le bouton à gauche</p>
+      </div>
+    </div>
+    <canvas id="canvas"></canvas>
+  </main>
+</div>
+
+<script type="module" src="{{ url_for('static', filename='js/viewer.js') }}?v=truss-from-bars-1"></script>
+</body>
+</html>
